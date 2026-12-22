@@ -2,7 +2,7 @@
 
 # Análisis SQL de eventos de acceso
 
-Ejercicio defensivo sobre 20 eventos sintéticos en UTC. Una consulta SQLite agrupa fallos por cuenta en ventanas fijas de 15 minutos y devuelve los grupos con al menos tres fallos.
+Análisis defensivo sobre 20 eventos sintéticos en UTC. Una consulta SQLite agrupa fallos por cuenta en ventanas fijas de 15 minutos y devuelve los grupos con al menos tres fallos.
 
 ![Flujo de análisis SQL](flujo.svg)
 
@@ -26,5 +26,5 @@ python -m unittest -v
 | [analizar.py](analizar.py) | Validación de filas y carga en memoria |
 | [test_analizar.py](test_analizar.py) | Pruebas de resultados y límites |
 
-Power BI y Excel exploran el mismo conjunto sintético desde la visualización. El ejercicio se preparó con asistencia de IA y se valida con pruebas locales.
+Power BI y Excel exploran el mismo conjunto sintético desde la visualización. El análisis se preparó con asistencia de IA y se valida con pruebas locales.
 
