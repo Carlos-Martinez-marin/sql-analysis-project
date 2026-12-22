@@ -2,30 +2,29 @@
 
 # Análisis SQL de eventos de acceso
 
-Ejercicio defensivo con 20 eventos sintéticos en UTC. Una consulta identifica cuentas con al menos tres fallos en una ventana fija de 15 minutos.
+Ejercicio defensivo sobre 20 eventos sintéticos en UTC. Una consulta SQLite agrupa fallos por cuenta en ventanas fijas de 15 minutos y devuelve los grupos con al menos tres fallos.
 
-## Ejecutar
+![Flujo de análisis SQL](flujo.svg)
 
-Requiere Python 3 y su módulo estándar SQLite.
+## Resultado e interpretación
+
+Los datos incluidos producen dos candidatos, u02 y u03, con tres fallos cada uno. Una coincidencia requiere revisar contexto. Una secuencia repartida entre dos cuartos de hora puede quedar fuera del filtro.
+
+## Reproducir
+
+Python 3 incluye el módulo SQLite utilizado aquí.
 
 ~~~sh
 python analizar.py
 python -m unittest -v
 ~~~
 
-El conjunto incluido produce dos candidatos, `u02` y `u03`, con tres fallos cada uno.
-
-## Archivos
-
-| Archivo | Contenido |
+| Archivo | Función |
 |---|---|
-| [eventos.csv](eventos.csv) | Datos sintéticos |
+| [eventos.csv](eventos.csv) | Datos sintéticos en UTC |
 | [candidatos.sql](candidatos.sql) | Consulta de agrupación temporal |
-| [analizar.py](analizar.py) | Carga y ejecución en memoria |
+| [analizar.py](analizar.py) | Validación de filas y carga en memoria |
 | [test_analizar.py](test_analizar.py) | Pruebas de resultados y límites |
 
-## Interpretación
+Power BI y Excel exploran el mismo conjunto sintético desde la visualización. El ejercicio se preparó con asistencia de IA y se valida con pruebas locales.
 
-Las ventanas están alineadas a los cuartos de hora. Tres fallos repartidos entre dos ventanas no activan la regla. Un candidato requiere revisar contexto y puede tener una explicación legítima.
-
-El ejercicio se preparó con asistencia de IA y se valida con pruebas locales.
